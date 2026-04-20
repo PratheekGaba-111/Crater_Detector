@@ -121,7 +121,7 @@ async def root(request: Request):
     Returns:
         HTML, CSS, JS: Renders GUI
     """
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 
 @app.get("/documentation", response_class=HTMLResponse)
@@ -134,7 +134,7 @@ async def docs(request: Request):
     Returns:
         HTML, CSS: Renders documentation 
     """
-    return templates.TemplateResponse("docs.html", {"request": request})
+    return templates.TemplateResponse(request, "docs.html")
 
 
 @app.post("/run_model")
